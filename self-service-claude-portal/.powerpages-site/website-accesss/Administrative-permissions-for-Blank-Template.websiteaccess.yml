@@ -1,0 +1,8 @@
+id: 2a76e619-d63a-4cf4-9ab8-103f009ff7b4
+managecontentsnippets: true
+managesitemarkers: true
+manageweblinksets: true
+name: Administrative permissions for Blank Template
+previewunpublishedentities: true
+adx_websiteaccess_webrole:
+- 0c8d8c9e-78da-4978-8adf-1d68761bbec7

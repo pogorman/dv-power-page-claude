@@ -1,0 +1,4 @@
+description: A true or false value. If set to true, the local account will be marked as deprecated. The portal user will be required to migrate to a non-deprecated account.
+id: d47d8d8c-6d9d-4147-9923-c947f1fe3eef
+name: Authentication/Registration/LocalLoginDeprecated
+value: False

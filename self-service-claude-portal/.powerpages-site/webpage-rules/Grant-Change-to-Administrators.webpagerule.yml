@@ -1,0 +1,6 @@
+id: 5a486216-510b-42e0-b11d-079685cc8280
+name: Grant Change to Administrators
+right: 1
+adx_webpageaccesscontrolrule_webrole:
+- 0c8d8c9e-78da-4978-8adf-1d68761bbec7
+webpageid: 19b2c9e8-2fb0-4ec7-8faa-afdfa9f75339

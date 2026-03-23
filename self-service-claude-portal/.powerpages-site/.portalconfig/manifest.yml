@@ -1,0 +1,23 @@
+adx_sitesetting:
+- RecordId: a541aad9-e734-413b-ba16-46f028077219
+  DisplayName: a541aad9-e734-413b-ba16-46f028077219
+  CheckSum: 
+  IsDeleted: true
+adx_webfile:
+- RecordId: 6d932947-e9cc-44d1-9c75-1f33c574f9a0
+  DisplayName: index-BNKVmTQL.css
+  CheckSum: 
+  IsDeleted: true
+- RecordId: 83738ab3-237b-471b-9b33-a106a8e2aecf
+  DisplayName: index-BRX4Q4xg.js
+  CheckSum: 
+  IsDeleted: true
+- RecordId: d654d515-9fb5-4283-960e-804406bb2379
+  DisplayName: index-DqiIIWIK.js
+  CheckSum: 
+  IsDeleted: true
+annotation:
+- RecordId: 6d932947-e9cc-44d1-9c75-1f33c574f9a0
+  DisplayName: index-BNKVmTQL.css
+  CheckSum: 
+  IsDeleted: true

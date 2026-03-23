@@ -1,0 +1,4 @@
+description: Enable Web API access for contact table
+id: 1ca8d00c-a8fa-4f05-a322-17b1077c983a
+name: Webapi/contact/enabled
+value: true

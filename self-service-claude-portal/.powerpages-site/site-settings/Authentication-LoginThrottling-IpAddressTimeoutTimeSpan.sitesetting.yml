@@ -1,0 +1,4 @@
+description: 'The amount of time the IP address will have to wait if Authentication/LoginThrottling/MaxInvaildAttemptsFromIPAddress occur within Authentication/LoginThrottling/MaxAttemptsTimeLimitTimeSpan amount of time. Default: 00:10:00 (10 mins)'
+id: d4c8fd25-8df1-4e75-8568-da5cbe43d178
+name: Authentication/LoginThrottling/IpAddressTimeoutTimeSpan
+value: 00:10:00

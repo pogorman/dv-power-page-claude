@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init:*)",
+      "Bash(git remote add:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(gh repo create:*)",
+      "Bash(git remote:*)",
+      "Bash(git push:*)",
+      "Skill(power-pages:deploy-site)",
+      "Skill(power-pages:activate-site)",
+      "Bash(node -e \"\nconst {execSync} = require\\(''child_process''\\);\nconst https = require\\(''https''\\);\n\nconst token = execSync\\(''az account get-access-token --resource \"\"https://api.powerplatform.com\"\" --query accessToken -o tsv'', {encoding:''utf8'', timeout:15000}\\).trim\\(\\);\nconsole.log\\(''Token obtained, length:'', token.length\\);\n\nconst body = JSON.stringify\\({\n  name: ''Self-Service Claude Portal'',\n  subdomain: ''site-yeu1m'',\n  templateName: ''DefaultPortalTemplate'',\n  dataverseOrganizationId: ''38071891-0afe-f011-8c77-000d3a382230'',\n  selectedBaseLanguage: 1033,\n  websiteRecordId: ''b5f363c8-7609-4ffd-b261-d1c5d83ad43d''\n}\\);\n\nconst opts = {\n  method: ''POST'',\n  hostname: ''api.powerplatform.com'',\n  path: ''/powerpages/environments/0582014c-9a6d-e35b-8705-5168c385f413/websites?api-version=2022-03-01-preview'',\n  headers: { ''Authorization'': ''Bearer '' + token, ''Content-Type'': ''application/json'', ''Accept'': ''application/json'', ''Content-Length'': Buffer.byteLength\\(body\\) },\n  timeout: 30000\n};\n\nconst req = https.request\\(opts, \\(res\\) => {\n  let data = '''';\n  res.on\\(''data'', c => data += c\\);\n  res.on\\(''end'', \\(\\) => {\n    console.log\\(''Status:'', res.statusCode\\);\n    console.log\\(''Body:'', data\\);\n    if \\(res.headers[''operation-location'']\\) console.log\\(''Operation-Location:'', res.headers[''operation-location'']\\);\n  }\\);\n}\\);\nreq.on\\(''error'', e => console.error\\(''Error:'', e.message\\)\\);\nreq.write\\(body\\);\nreq.end\\(\\);\n\")",
+      "Bash(pac pages list:*)",
+      "Bash(node -e \"\nconst {execSync} = require\\(''child_process''\\);\nconst https = require\\(''https''\\);\n\nconst token = execSync\\(''az account get-access-token --resource \"\"https://api.powerplatform.com\"\" --query accessToken -o tsv'', {encoding:''utf8'', timeout:15000}\\).trim\\(\\);\n\n// Test WITHOUT websiteRecordId\nconst body = JSON.stringify\\({\n  name: ''Self-Service Claude Portal'',\n  subdomain: ''site-yeu1m'',\n  templateName: ''DefaultPortalTemplate'',\n  dataverseOrganizationId: ''38071891-0afe-f011-8c77-000d3a382230'',\n  selectedBaseLanguage: 1033\n}\\);\n\nconst opts = {\n  method: ''POST'',\n  hostname: ''api.powerplatform.com'',\n  path: ''/powerpages/environments/0582014c-9a6d-e35b-8705-5168c385f413/websites?api-version=2022-03-01-preview'',\n  headers: { ''Authorization'': ''Bearer '' + token, ''Content-Type'': ''application/json'', ''Accept'': ''application/json'', ''Content-Length'': Buffer.byteLength\\(body\\) },\n  timeout: 30000\n};\n\nconst req = https.request\\(opts, \\(res\\) => {\n  let data = '''';\n  res.on\\(''data'', c => data += c\\);\n  res.on\\(''end'', \\(\\) => {\n    console.log\\(''WITHOUT websiteRecordId:''\\);\n    console.log\\(''Status:'', res.statusCode\\);\n    console.log\\(''Body:'', data\\);\n  }\\);\n}\\);\nreq.on\\(''error'', e => console.error\\(''Error:'', e.message\\)\\);\nreq.write\\(body\\);\nreq.end\\(\\);\n\")",
+      "Bash(node -e \"\nconst {execSync} = require\\(''child_process''\\);\nconst https = require\\(''https''\\);\n\n// Force clear cached token and get fresh one\nexecSync\\(''az account clear 2>&1 || true'', {encoding:''utf8''}\\);\nexecSync\\(''az login --allow-no-subscriptions 2>&1 || true'', {encoding:''utf8'', timeout: 30000}\\);\n\")",
+      "Bash(node -e \"\nconst {execSync} = require\\(''child_process''\\);\nconst https = require\\(''https''\\);\n\nconst token = execSync\\(''az account get-access-token --resource \"\"https://api.powerplatform.com\"\" --query accessToken -o tsv'', {encoding:''utf8'', timeout:15000}\\).trim\\(\\);\n\n// GET activated websites\nconst opts = {\n  method: ''GET'',\n  hostname: ''api.powerplatform.com'',\n  path: ''/powerpages/environments/0582014c-9a6d-e35b-8705-5168c385f413/websites?api-version=2022-03-01-preview'',\n  headers: { ''Authorization'': ''Bearer '' + token, ''Accept'': ''application/json'' },\n  timeout: 15000\n};\n\nconst req = https.request\\(opts, \\(res\\) => {\n  let data = '''';\n  res.on\\(''data'', c => data += c\\);\n  res.on\\(''end'', \\(\\) => {\n    console.log\\(''GET Status:'', res.statusCode\\);\n    try {\n      const parsed = JSON.parse\\(data\\);\n      console.log\\(''Websites count:'', parsed.value ? parsed.value.length : 0\\);\n      if \\(parsed.value\\) {\n        parsed.value.forEach\\(\\(w, i\\) => {\n          console.log\\(''---''\\);\n          console.log\\(''  Name:'', w.name\\);\n          console.log\\(''  ID:'', w.id\\);\n          console.log\\(''  websiteRecordId:'', w.websiteRecordId\\);\n          console.log\\(''  websiteUrl:'', w.websiteUrl\\);\n          console.log\\(''  status:'', w.status || w.provisioningState || ''unknown''\\);\n        }\\);\n      }\n    } catch\\(e\\) {\n      console.log\\(''Raw body:'', data\\);\n    }\n  }\\);\n}\\);\nreq.on\\(''error'', e => console.error\\(''Error:'', e.message\\)\\);\nreq.end\\(\\);\n\")",
+      "Bash(powershell.exe -Command \"& ''C:\\\\Program Files\\\\Microsoft SDKs\\\\Azure\\\\CLI2\\\\wbin\\\\az.cmd'' login --allow-no-subscriptions\")",
+      "Bash(az account get-access-token:*)",
+      "mcp__plugin_power-pages_playwright__browser_resize",
+      "mcp__plugin_power-pages_playwright__browser_navigate",
+      "mcp__plugin_power-pages_playwright__browser_wait_for",
+      "Bash(npm run build:*)",
+      "Bash(npm run dev:*)",
+      "mcp__plugin_power-pages_playwright__browser_snapshot",
+      "mcp__plugin_power-pages_playwright__browser_console_messages",
+      "Skill(power-pages:setup-auth)"
+    ]
+  }
+}

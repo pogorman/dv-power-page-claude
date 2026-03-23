@@ -1,0 +1,4 @@
+description: Enable detailed error messages for debugging
+id: 22e73ad4-5f09-401f-93eb-e7cc1bca6cc5
+name: Webapi/error/innererror
+value: true

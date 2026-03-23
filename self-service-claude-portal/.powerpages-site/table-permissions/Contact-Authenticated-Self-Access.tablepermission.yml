@@ -1,0 +1,12 @@
+adx_entitypermission_webrole:
+- 89431bfd-e632-4226-8286-beb21fa5a5e9
+append: false
+appendto: false
+create: false
+delete: false
+entitylogicalname: contact
+entityname: Contact - Authenticated Global Access
+id: 9c3a333f-92bb-450c-8c59-d3887ef6157b
+read: true
+scope: 756150001
+write: true

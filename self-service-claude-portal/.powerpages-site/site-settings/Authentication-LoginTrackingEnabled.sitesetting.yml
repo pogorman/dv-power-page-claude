@@ -1,0 +1,4 @@
+description: A true or false value. If set to true, the Last Successful Login field on the portal user’s contact will be updated with the date and time when they successfully signed in.
+id: fd3649dc-f8f8-4bab-8f14-84d48c8c4031
+name: Authentication/LoginTrackingEnabled
+value: False

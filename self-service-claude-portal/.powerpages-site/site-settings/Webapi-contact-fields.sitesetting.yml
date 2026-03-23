@@ -1,0 +1,4 @@
+description: Allowed fields for contact Web API access
+id: 5f37dfe0-81e4-48ef-a819-f0c7a058e3e9
+name: Webapi/contact/fields
+value: address1_city,address1_line1,address1_postalcode,address1_stateorprovince,contactid,emailaddress1,firstname,lastname,telephone1

@@ -1,0 +1,7 @@
+entityname: adx_webpage
+id: cb46f45d-7af9-4355-a07a-1b0ca430be7b
+isdefault: false
+name: Search
+rewriteurl: ~/Pages/Search.aspx
+usewebsiteheaderandfooter: true
+webtemplateid: 8c459a03-7b0d-4b9f-84f0-cd4dc8ef1483
